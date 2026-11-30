@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio of an aspiring data scientist and Python developer.">
+  <title>Your Name | Portfolio</title>
+  <style>
+    :root {
+      --navy: #0b132b;
+      --blue: #3a86ff;
+      --cyan: #00b4d8;
+      --light: #f7f9fc;
+      --white: #ffffff;
+      --text: #24324a;
+      --muted: #68758a;
+      --line: #e4e9f2;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--light);
+      line-height: 1.6;
+    }
+
+    .container { width: min(1120px, 90%); margin: 0 auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255,255,255,.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+
+    nav { height: 72px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { color: var(--navy); font-size: 1.25rem; font-weight: 800; text-decoration: none; }
+    .logo span { color: var(--blue); }
+    .nav-links { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+    .nav-links a { color: var(--text); text-decoration: none; font-weight: 600; }
+    .nav-links a:hover { color: var(--blue); }
+
+    .hero {
+      min-height: 620px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: var(--white);
+      background: linear-gradient(135deg, var(--navy), #1c2541 58%, #173f73);
+    }
+    .hero-content { padding: 80px 0; }
+    .eyebrow { color: #9ed8ff; letter-spacing: 3px; text-transform: uppercase; font-size: .85rem; }
+    h1 { margin: 12px 0; font-size: clamp(2.8rem, 8vw, 5.5rem); line-height: 1; }
+    .hero h2 { margin: 16px 0 12px; font-size: clamp(1.25rem, 3vw, 1.8rem); font-weight: 400; }
+    .hero p { max-width: 680px; margin: 0 auto 30px; color: #dce7f5; font-size: 1.08rem; }
+
+    .buttons { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .button {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 8px;
+      border: 2px solid var(--blue);
+      background: var(--blue);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      transition: .2s;
+    }
+    .button.secondary { background: transparent; border-color: rgba(255,255,255,.65); }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.18); }
+
+    section { padding: 88px 0; }
+    section:nth-child(even) { background: var(--white); }
+    .section-title { text-align: center; margin-bottom: 42px; }
+    .section-title h2 { margin: 0; color: var(--navy); font-size: 2.2rem; }
+    .section-title span { display: block; width: 55px; height: 4px; margin: 14px auto; background: var(--blue); border-radius: 10px; }
+
+    .about-grid { display: grid; grid-template-columns: 280px 1fr; gap: 48px; align-items: center; }
+    .profile-image {
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border-radius: 24px;
+      color: var(--white);
+      font-size: 5rem;
+      font-weight: 800;
+      background: linear-gradient(145deg, var(--blue), var(--cyan));
+      box-shadow: 0 18px 45px rgba(58,134,255,.22);
+    }
+    .about-copy h3 { color: var(--navy); font-size: 1.5rem; margin-top: 0; }
+
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .skill-card, .project-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 8px 25px rgba(11,19,43,.06);
+    }
+    .skill-card { padding: 26px; text-align: center; }
+    .skill-icon { font-size: 2rem; }
+    .skill-card h3 { margin-bottom: 6px; color: var(--navy); }
+    .skill-card p { margin: 0; color: var(--muted); }
+
+    .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .project-card { overflow: hidden; }
+    .project-image { height: 150px; display: grid; place-items: center; font-size: 3rem; background: linear-gradient(135deg, #dbeafe, #c9f4ff); }
+    .project-body { padding: 22px; }
+    .project-body h3 { margin-top: 0; color: var(--navy); }
+    .project-body p { color: var(--muted); }
+    .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tag { padding: 4px 10px; border-radius: 20px; color: #245c9c; background: #eaf3ff; font-size: .78rem; font-weight: 700; }
+
+    .contact { text-align: center; }
+    .contact-box { max-width: 700px; margin: 0 auto; }
+    .contact a { color: var(--blue); text-decoration: none; font-weight: 700; }
+
+    footer { padding: 24px 0; text-align: center; color: #aeb7c7; background: var(--navy); }
+
+    @media (max-width: 800px) {
+      nav { height: auto; padding: 16px 0; }
+      .nav-links { gap: 14px; font-size: .9rem; }
+      .about-grid { grid-template-columns: 1fr; text-align: center; }
+      .profile-image { width: 220px; margin: 0 auto; }
+      .skills-grid, .project-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 520px) {
+      nav { align-items: flex-start; }
+      .nav-links { flex-wrap: wrap; justify-content: flex-end; }
+      .skills-grid, .project-grid { grid-template-columns: 1fr; }
+      section { padding: 65px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container" aria-label="Main navigation">
+      <a class="logo" href="#home">Portfolio<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content container">
+        <div class="eyebrow">Welcome to my portfolio</div>
+        <h1>Your Name</h1>
+        <h2>Python Developer &amp; Data Enthusiast</h2>
+        <p>I turn data into useful insights and build practical software solutions with clean, efficient code.</p>
+        <div class="buttons">
+          <a class="button" href="#projects">View My Work</a>
+          <a class="button secondary" href="#contact">Contact Me</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-title"><h2>About Me</h2><span></span></div>
+        <div class="about-grid">
+          <div class="profile-image" aria-label="Profile initials">YN</div>
+          <div class="about-copy">
+            <h3>Hello! I'm a developer passionate about learning.</h3>
+            <p>I am currently developing my skills in Python, machine learning, data analysis, and web development. I enjoy solving real-world problems by combining programming, statistics, and thoughtful design.</p>
+            <p>This portfolio highlights the projects and technologies I am learning and building with. I am always excited to take on new challenges and improve with every project.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-title"><h2>My Skills</h2><span></span></div>
+        <div class="skills-grid">
+          <div class="skill-card"><div class="skill-icon">🐍</div><h3>Python</h3><p>Programming, automation and application development.</p></div>
+          <div class="skill-card"><div class="skill-icon">📊</div><h3>Data Analysis</h3><p>Using NumPy and Pandas to clean and explore data.</p></div>
+          <div class="skill-card"><div class="skill-icon">🤖</div><h3>Machine Learning</h3><p>Building models with Scikit-learn and Python.</p></div>
+          <div class="skill-card"><div class="skill-icon">🌐</div><h3>HTML &amp; CSS</h3><p>Creating responsive and accessible websites.</p></div>
+          <div class="skill-card"><div class="skill-icon">🗄️</div><h3>Data Handling</h3><p>Working with CSV files and structured datasets.</p></div>
+          <div class="skill-card"><div class="skill-icon">💡</div><h3>Problem Solving</h3><p>Breaking down problems and building practical solutions.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-title"><h2>Featured Projects</h2><span></span></div>
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-image">🌸</div>
+            <div class="project-body"><h3>Iris Classifier</h3><p>A neural network that classifies iris flowers using measurements from a standard machine learning dataset.</p><div class="tags"><span class="tag">Python</span><span class="tag">Scikit-learn</span></div></div>
+          </article>
+          <article class="project-card">
+            <div class="project-image">🏠</div>
+            <div class="project-body"><h3>House Price Prediction</h3><p>A regression project for analyzing housing data and predicting property prices.</p><div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span></div></div>
+          </article>
+          <article class="project-card">
+            <div class="project-image">📈</div>
+            <div class="project-body"><h3>Data Analysis Project</h3><p>Data cleaning, visualization, and insight discovery using real-world datasets.</p><div class="tags"><span class="tag">NumPy</span><span class="tag">Matplotlib</span></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container contact-box">
+        <div class="section-title"><h2>Get In Touch</h2><span></span></div>
+        <p>Have a project, opportunity, or just want to say hello? I would love to hear from you.</p>
+        <a href="mailto:your.email@example.com">your.email@example.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container">&copy; <span id="year"></span> Your Name. All rights reserved.</div></footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

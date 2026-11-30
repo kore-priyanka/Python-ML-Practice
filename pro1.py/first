@@ -1,0 +1,26 @@
+import pandas as pd
+import matplotlib.pyplot as plt 
+ 
+
+
+data={
+    "student": ["A", "B", "C", "D","E","F","G", "H"],
+    "study_hours":=[5, 3, 8, 2, 6, 4, 7, 1],
+    "attendence": [90, 80, 95, 70, 85, 75, 92, 60],
+    "marks": [85, 70, 95, 60, 80, 75, 90, 50],
+    "assignments":[55,60,65,70,80,90,67,85],
+    "gender": ["M", "F", "M", "F", "M", "F", "M", "F"]
+}
+
+df=pd.DataFrame(data)
+print(df.head())
+plt.scatter(df["study_hours"],df["marks"],
+s=df["attendence"]*4,
+c=df["assignments"],cmap="viridis","alpha=0.75")
+plt.xlabel("study_hours");
+plt.ylabel("marks");
+plt.title("Study Hours vs Marks")
+plt.colorbar(label="Assignments")
+plt.show()
+
+

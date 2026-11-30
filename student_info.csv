@@ -1,0 +1,11 @@
+StudentID,Name,Age,Female,Dept,CGPA,City
+101,amit,20,Male,CSE,8.5,Pune
+102,sneha,21,Female,CSE,9.5,
+103,rahul,,male,IT,9.9,Kolhapur
+104,priya,,female,,8.89,Sangli
+105,kiran,22,Male,CSE,,Sangli
+106,neha,21,Female,IT,7.8,
+107,rohan,20,Male,MECH,9.2,satara
+108,pooja,20,Female,,,Pune
+109,ajay,,Male,CSE,8.4,Sangli
+110,seema,23,Female,AIDS,,
